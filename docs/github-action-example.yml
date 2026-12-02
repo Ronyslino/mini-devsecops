@@ -1,0 +1,17 @@
+# Example: use mini-devsecops as a gate in another repository's CI.
+name: security
+on: [push, pull_request]
+jobs:
+  devsecops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: Ronyslino/mini-devsecops, path: .devsecops}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r .devsecops/requirements.txt
+      - run: cd .devsecops && python -m devsecops "$GITHUB_WORKSPACE" --sarif ../results.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: {sarif_file: results.sarif}

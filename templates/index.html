@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<div class="row"><div><h1>Pipeline runs</h1><p class="sub">Every run scans a project with 4 stages and applies the policy gate in <span class="mono">policy.yaml</span>.</p></div><span class="sp"></span>
+{% for t in targets %}<form method="post" action="/run/{{t}}"><button class="btn {{ 'ghost' if t=='fixed-app' }}">Run on {{t}}</button></form>{% endfor %}</div>
+<div class="card"><table><tr><th>Run</th><th>Project</th><th>Result</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Files</th><th>Time</th></tr>
+{% for r in runs %}<tr><td class="mono"><a href="/runs/{{r.id}}-{{r.target}}">{{ r.id }}</a></td><td>{{ r.target }}</td><td>{% if r.passed %}<span class="tag" style="color:#86efac;border-color:rgba(34,197,94,.4)">✓ passed</span>{% else %}<span class="tag sev-critical">✗ failed</span>{% endif %}</td>
+<td class="bad">{{ r.counts.critical }}</td><td class="warn">{{ r.counts.high }}</td><td>{{ r.counts.medium }}</td><td class="muted">{{ r.counts.low }}</td><td>{{ r.files }}</td><td class="mono">{{ r.seconds }}s</td></tr>{% endfor %}</table></div>{% endblock %}

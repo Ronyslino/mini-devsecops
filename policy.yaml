@@ -1,0 +1,4 @@
+# Pipeline gate: the run fails if a stage finds more than the allowed number of issues at that severity or above.
+fail_on: {critical: 0, high: 0}
+stages: [sast, secrets, dependencies, iac]
+ignore_paths: [".git", ".venv", "node_modules", "tests"]

@@ -1,0 +1,15 @@
+{
+  "_note": "Small offline subset of real public advisories, for demonstration. For real projects use pip-audit / npm audit / OSV.",
+  "pypi": [
+    {"package": "flask", "fixed": "2.2.5", "id": "CVE-2023-30861", "severity": "high", "summary": "Session cookie may be cached and shared by proxies"},
+    {"package": "requests", "fixed": "2.31.0", "id": "CVE-2023-32681", "severity": "medium", "summary": "Proxy-Authorization header leaked on HTTPS redirect"},
+    {"package": "pyyaml", "fixed": "5.4", "id": "CVE-2020-14343", "severity": "critical", "summary": "Arbitrary code execution with full_load / FullLoader"},
+    {"package": "jinja2", "fixed": "3.1.3", "id": "CVE-2024-22195", "severity": "medium", "summary": "XSS through the xmlattr filter"},
+    {"package": "urllib3", "fixed": "1.26.17", "id": "CVE-2023-43804", "severity": "medium", "summary": "Cookie header not stripped on cross-origin redirects"}
+  ],
+  "npm": [
+    {"package": "lodash", "fixed": "4.17.21", "id": "CVE-2021-23337", "severity": "high", "summary": "Command injection via template"},
+    {"package": "minimist", "fixed": "1.2.6", "id": "CVE-2021-44906", "severity": "critical", "summary": "Prototype pollution"},
+    {"package": "axios", "fixed": "1.6.0", "id": "CVE-2023-45857", "severity": "medium", "summary": "XSRF-TOKEN leaked to third-party hosts"}
+  ]
+}
